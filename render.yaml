@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: portfolio-backend
+    runtime: node
+    plan: free
+    # If this folder sits inside a bigger repo, keep rootDir as below.
+    # If the repo root IS this folder, delete the rootDir line.
+    rootDir: portfolio-backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      # PORT is provided by Render automatically — do not set it.
